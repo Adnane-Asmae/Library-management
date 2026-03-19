@@ -1,8 +1,8 @@
-const Member = require('../models/memberModel');
+const MemberService = require('../services/MemberService');
 
 const getMembers = async (req, res) => {
   try {
-    const members = await Member.getAll();
+    const members = await MemberService.getAllMembers();
     res.json(members);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -11,7 +11,7 @@ const getMembers = async (req, res) => {
 
 const getMemberById = async (req, res) => {
   try {
-    const member = await Member.getById(req.params.id);
+    const member = await MemberService.getMemberById(req.params.id);
     if (member) res.json(member);
     else res.status(404).json({ message: 'Membre non trouvé' });
   } catch (error) {
@@ -22,7 +22,7 @@ const getMemberById = async (req, res) => {
 const createMember = async (req, res) => {
   const { first_name, last_name, email, phone } = req.body;
   try {
-    const newMember = await Member.create(first_name, last_name, email, phone);
+    const newMember = await MemberService.addMember(first_name, last_name, email, phone);
     res.status(201).json(newMember);
   } catch (error) {
     res.status(400).json({ message: error.message });
@@ -32,7 +32,7 @@ const createMember = async (req, res) => {
 const updateMember = async (req, res) => {
   const { first_name, last_name, email, phone } = req.body;
   try {
-    const updatedMember = await Member.update(req.params.id, first_name, last_name, email, phone);
+    const updatedMember = await MemberService.updateMember(req.params.id, first_name, last_name, email, phone);
     if (updatedMember) res.json(updatedMember);
     else res.status(404).json({ message: 'Membre non trouvé' });
   } catch (error) {
@@ -42,8 +42,8 @@ const updateMember = async (req, res) => {
 
 const deleteMember = async (req, res) => {
   try {
-    await Member.delete(req.params.id);
-    res.json({ message: 'Membre supprimé' });
+    const message = await MemberService.deleteMember(req.params.id);
+    res.json({ message });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

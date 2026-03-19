@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bibliothèque Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-box">
+                <i class="fas fa-book-open"></i>
+            </div>
+            <div>
+                <h2>Bibliothèque</h2>
+                <p>Système de gestion</p>
+            </div>
+        </div>
+        
+        <nav>
+            <ul>
+                <li class="active" data-i18n="dashboard"><i class="fas fa-th-large"></i> Tableau de bord</li>
+                <li data-i18n="books"><i class="fas fa-book"></i> Livres</li>
+                <li data-i18n="authors"><i class="fas fa-users"></i> Auteurs</li>
+                <li data-i18n="members"><i class="fas fa-user-friends"></i> Adhérents</li>
+                <li data-i18n="loans"><i class="fas fa-exchange-alt"></i> Emprunts</li>
+                <li data-i18n="categories"><i class="fas fa-folder"></i> Catégories</li>
+            </ul>
+        </nav>
+    </aside>
+
+        <!-- Main Content -->
+        <main id="mainContent">
+            <!-- Content will be injected here -->
+        </main>
+    </div>
+
+    <!-- Templates for Dynamic Content -->
+    <template id="dashboard-template">
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="language-selector">
+                <select id="langSelect" onchange="changeLanguage(this.value)">
+                    <option value="fr">🇫🇷 Français</option>
+                    <option value="en">🇬🇧 English</option>
+                    <option value="ar">🇲🇦 العربية</option>
+                    <option value="ber">♓ Tamazight</option>
+                </select>
+            </div>
+            <button class="logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span data-i18n="logout">Déconnexion</span></button>
+        </header>
+
+        <!-- Statistic Cards -->
+        <section class="cards">
+            <div class="card">
+                <div class="card-content">
+                    <p class="card-title" data-i18n="total_books">Total des livres</p>
+                    <p class="card-number" id="totalBooks">0</p>
+                    <p class="card-trend up"><i class="fas fa-arrow-up"></i> <span data-i18n="trend_up">par rapport au mois dernier</span></p>
+                </div>
+                <div class="card-icon blue">
+                    <i class="fas fa-book"></i>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-content">
+                    <p class="card-title" data-i18n="borrowed_books">Livres empruntés</p>
+                    <p class="card-number" id="borrowedBooks">0</p>
+                    <p class="card-trend up"><i class="fas fa-arrow-up"></i> <span data-i18n="trend_up">par rapport au mois dernier</span></p>
+                </div>
+                <div class="card-icon green">
+                    <i class="fas fa-check-double"></i>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-content">
+                    <p class="card-title" data-i18n="active_members">Membres actifs</p>
+                    <p class="card-number" id="activeMembers">0</p>
+                    <p class="card-trend up"><i class="fas fa-arrow-up"></i> <span data-i18n="trend_up">par rapport au mois dernier</span></p>
+                </div>
+                <div class="card-icon purple">
+                    <i class="fas fa-users"></i>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-content">
+                    <p class="card-title" data-i18n="delays">Retards</p>
+                    <p class="card-number" id="overdueLoans">0</p>
+                    <p class="card-trend down"><i class="fas fa-arrow-down"></i> <span data-i18n="trend_down">par rapport au mois dernier</span></p>
+                </div>
+                <div class="card-icon red">
+                    <i class="fas fa-exclamation-circle"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts">
+            <div class="chart-box">
+                <h3 data-i18n="loan_trends">Tendances d'emprunt</h3>
+                <canvas id="lineChart"></canvas>
+            </div>
+
+            <div class="chart-box">
+                <h3 data-i18n="books_by_category">Livres par catégorie</h3>
+                <canvas id="barChart"></canvas>
+            </div>
+        </section>
+    </template>
+
+    <template id="list-template">
+        <header class="top-header">
+            <h2 id="listTitle" style="color: #333; margin: 0;"></h2>
+            <button class="logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span data-i18n="logout">Déconnexion</span></button>
+        </header>
+        
+        <div class="list-container" style="background: white; padding: 20px; border-radius: 10px; margin-top: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <input type="text" placeholder="Rechercher..." style="padding: 8px 15px; border: 1px solid #ddd; border-radius: 5px; width: 300px;">
+                <button style="background: #0061ff; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
+                    <i class="fas fa-plus"></i> Ajouter
+                </button>
+            </div>
+            <table id="dataTable" style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr id="tableHeader" style="background: #f8f9fa; border-bottom: 2px solid #eee;">
+                        <!-- Headers go here -->
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Data goes here -->
+                </tbody>
+            </table>
+        </div>
+    </template>
+
+    <script src="script.js"></script>
+</body>
+</html>

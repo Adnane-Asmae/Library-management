@@ -1,0 +1,5 @@
+$kind: http-request
+name: POST categories
+url: ""
+method: GET
+order: 4497156597636185

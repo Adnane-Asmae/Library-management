@@ -1,0 +1,5 @@
+$kind: http-request
+name: DELETE authors/1
+url: ""
+method: GET
+order: 4503580259404628

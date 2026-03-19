@@ -1,8 +1,8 @@
-const Loan = require('../models/loanModel');
+const LoanService = require('../services/LoanService');
 
 const getLoans = async (req, res) => {
   try {
-    const loans = await Loan.getAll();
+    const loans = await LoanService.getAllLoans();
     res.json(loans);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -11,7 +11,7 @@ const getLoans = async (req, res) => {
 
 const getLoanById = async (req, res) => {
   try {
-    const loan = await Loan.getById(req.params.id);
+    const loan = await LoanService.getLoanById(req.params.id);
     if (loan) res.json(loan);
     else res.status(404).json({ message: 'Emprunt non trouvé' });
   } catch (error) {
@@ -20,21 +20,25 @@ const getLoanById = async (req, res) => {
 };
 
 const createLoan = async (req, res) => {
-  const { book_id, member_id, loan_date, return_date, status } = req.body;
+  const { book_id, member_id, return_date } = req.body;
   try {
-    const newLoan = await Loan.create(book_id, member_id, loan_date, return_date, status);
-    res.status(201).json(newLoan);
+    const result = await LoanService.borrowBook(book_id, member_id, return_date);
+    if (result.error) {
+      return res.status(400).json({ message: result.error });
+    }
+    res.status(201).json(result);
   } catch (error) {
     res.status(400).json({ message: error.message });
   }
 };
 
 const updateLoan = async (req, res) => {
-  const { book_id, member_id, loan_date, return_date, status } = req.body;
   try {
-    const updatedLoan = await Loan.update(req.params.id, book_id, member_id, loan_date, return_date, status);
-    if (updatedLoan) res.json(updatedLoan);
-    else res.status(404).json({ message: 'Emprunt non trouvé' });
+    const result = await LoanService.returnBook(req.params.id);
+    if (result.error) {
+      return res.status(400).json({ message: result.error });
+    }
+    res.json(result);
   } catch (error) {
     res.status(400).json({ message: error.message });
   }
@@ -42,8 +46,8 @@ const updateLoan = async (req, res) => {
 
 const deleteLoan = async (req, res) => {
   try {
-    await Loan.delete(req.params.id);
-    res.json({ message: 'Emprunt supprimé' });
+    const message = await LoanService.deleteLoan(req.params.id);
+    res.json({ message });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

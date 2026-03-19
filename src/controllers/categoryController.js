@@ -1,8 +1,8 @@
-const Category = require('../models/categoryModel');
+const CategoryService = require('../services/CategoryService');
 
 const getCategories = async (req, res) => {
   try {
-    const categories = await Category.getAll();
+    const categories = await CategoryService.getAllCategories();
     res.json(categories);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -11,7 +11,7 @@ const getCategories = async (req, res) => {
 
 const getCategoryById = async (req, res) => {
   try {
-    const category = await Category.getById(req.params.id);
+    const category = await CategoryService.getCategoryById(req.params.id);
     if (category) res.json(category);
     else res.status(404).json({ message: 'Catégorie non trouvée' });
   } catch (error) {
@@ -20,9 +20,9 @@ const getCategoryById = async (req, res) => {
 };
 
 const createCategory = async (req, res) => {
-  const { name } = req.body;
+  const { name, description } = req.body;
   try {
-    const newCategory = await Category.create(name);
+    const newCategory = await CategoryService.addCategory(name, description);
     res.status(201).json(newCategory);
   } catch (error) {
     res.status(400).json({ message: error.message });
@@ -30,9 +30,9 @@ const createCategory = async (req, res) => {
 };
 
 const updateCategory = async (req, res) => {
-  const { name } = req.body;
+  const { name, description } = req.body;
   try {
-    const updatedCategory = await Category.update(req.params.id, name);
+    const updatedCategory = await CategoryService.updateCategory(req.params.id, name, description);
     if (updatedCategory) res.json(updatedCategory);
     else res.status(404).json({ message: 'Catégorie non trouvée' });
   } catch (error) {
@@ -42,8 +42,8 @@ const updateCategory = async (req, res) => {
 
 const deleteCategory = async (req, res) => {
   try {
-    await Category.delete(req.params.id);
-    res.json({ message: 'Catégorie supprimée' });
+    const message = await CategoryService.deleteCategory(req.params.id);
+    res.json({ message });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

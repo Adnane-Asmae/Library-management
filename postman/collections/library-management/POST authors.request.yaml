@@ -1,0 +1,15 @@
+$kind: http-request
+name: POST authors
+method: POST
+url: 'http://localhost:3000/authors'
+order: 4478662902507309
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "first_name": "John",
+      "last_name": "Doe"
+    }

@@ -1,0 +1,5 @@
+$kind: http-request
+name: GET categories
+url: ""
+method: GET
+order: 4483879575904862

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Bibliothèque</title>
+    <link rel="stylesheet" href="/style.css">
+    <!-- Icône (on peut utiliser FontAwesome pour l'icône de livre si on veut) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="login-page">
+
+    <div class="language-selector-top">
+        <select id="langSelect" onchange="changeLanguage(this.value)">
+            <option value="fr">🇫🇷 Français</option>
+            <option value="en">🇬🇧 English</option>
+            <option value="ar">🇲🇦 العربية</option>
+            <option value="ber">♓ Tamazight</option>
+        </select>
+    </div>
+
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-logo">
+                <i class="fas fa-book-open"></i>
+            </div>
+            <h1 data-i18n="lib_title">Bibliothèque</h1>
+            <p class="subtitle" data-i18n="lib_system">Système de gestion</p>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username" data-i18n="username_label">Nom d'utilisateur</label>
+                    <input type="text" id="username" placeholder="admin" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password" data-i18n="password_label">Mot de passe</label>
+                    <input type="password" id="password" placeholder="admin" required>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> <span data-i18n="login_btn">Connexion</span>
+                </button>
+            </form>
+
+            <p class="test-credentials"><span data-i18n="test_creds">Identifiants de test</span>: admin / admin</p>
+        </div>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>

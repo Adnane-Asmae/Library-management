@@ -1,0 +1,5 @@
+$kind: http-request
+name: PUT  authors/1
+url: ""
+method: GET
+order: 4503537758537880

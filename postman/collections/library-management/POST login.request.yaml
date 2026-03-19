@@ -1,0 +1,15 @@
+$kind: http-request
+name: POST login
+url: 'http://localhost:3000/login'
+method: POST
+order: 3602751247848611
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "username": "your_username",
+      "password": "your_password"
+    }

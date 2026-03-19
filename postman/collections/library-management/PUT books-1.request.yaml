@@ -1,0 +1,5 @@
+$kind: http-request
+name: PUT books/1
+url: ""
+method: GET
+order: 4502528817241401
